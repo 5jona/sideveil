@@ -78,7 +78,7 @@ class SideVeilConfigTest {
         assertEquals(480, dirty.panel.widthDp)
         assertEquals(40, dirty.panel.heightPercent)
         assertEquals(36, dirty.panel.cornerRadiusDp)
-        assertEquals("coloros-glass", dirty.panel.themeId)
+        assertEquals("frosted-glass", dirty.panel.themeId)
         assertEquals("system", dirty.panel.colorMode)
         assertEquals(300, dirty.panel.blurRadiusPx)
         assertEquals(0.75f, dirty.panel.scrimAlpha)
@@ -137,7 +137,7 @@ class SideVeilConfigTest {
               "version": 1,
               "enabled": true,
               "edge": { "side": "left", "topPercent": 40 },
-              "panel": { "widthDp": 360, "themeId": "coloros-glass" },
+              "panel": { "widthDp": 360, "themeId": "frosted-glass" },
               "scope": { "mode": "allowlist", "allowlist": ["me.weishu.kernelsu"] }
             }
             """.trimIndent()
@@ -174,11 +174,11 @@ class SideVeilConfigTest {
 
         val minimalSyncJson =
             """
-            {"type":"syncTheme","payload":{"themeId":"coloros-glass","colorScheme":"light"}}
+            {"type":"syncTheme","payload":{"themeId":"frosted-glass","colorScheme":"light"}}
             """.trimIndent()
         val minimalActionDecoded = SideVeilWireJson.decodeFromString<ContainerActionPayload>(minimalSyncJson)
         assertEquals("syncTheme", minimalActionDecoded.type)
-        assertEquals("coloros-glass", minimalActionDecoded.payload?.themeId)
+        assertEquals("frosted-glass", minimalActionDecoded.payload?.themeId)
         assertEquals("light", minimalActionDecoded.payload?.colorScheme)
         assertNull(minimalActionDecoded.payload?.wantsNativeBlur)
         assertNull(minimalActionDecoded.payload?.cornerRadiusPx)

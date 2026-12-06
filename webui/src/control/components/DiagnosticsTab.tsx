@@ -111,7 +111,7 @@ export function DiagnosticsTab({
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="pochita-adaptive-grid">
+      <div className="gk-adaptive-grid">
         <Card>
           <CardHeader>
             <div className="flex flex-col gap-0.5">

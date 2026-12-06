@@ -62,7 +62,7 @@ internal class PluginRailSurfaceController(
         private set
 
     private var panelConfig = PanelConfig()
-    private var syncedThemeId = GlassBackdropStyle.THEME_COLOROS_GLASS
+    private var syncedThemeId = GlassBackdropStyle.THEME_FROSTED_GLASS
     private var dynamicTint: GlassTintOverride? = null
     private var systemBlurSupported = runCatching { windowManager.isCrossWindowBlurEnabled }.getOrDefault(false)
     private val blurCommitTracker = BlurRadiusCommitTracker()

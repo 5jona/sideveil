@@ -20,7 +20,7 @@ object SideVeilConfigDefaults {
     const val PANEL_WIDTH_DP: Int = 340
     const val PANEL_HEIGHT_PERCENT: Int = 72
     const val PANEL_CORNER_RADIUS_DP: Int = 22
-    const val PANEL_THEME_ID: String = "coloros-glass"
+    const val PANEL_THEME_ID: String = "frosted-glass"
     const val PANEL_COLOR_MODE: String = "system"
     const val PANEL_NATIVE_BLUR_ENABLED: Boolean = true
     const val PANEL_BLUR_RADIUS_PX: Int = 160

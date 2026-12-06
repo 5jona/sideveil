@@ -9,11 +9,18 @@ import {
   SettingRow,
   Slider,
   Switch,
+  THEME_REGISTRY,
   ThemeSwitcher,
   useTheme,
 } from '@gojona/ui';
 import type { ScopeConfig, SideVeilConfig } from '../../shared/types.ts';
 import { ActivationScopeCard } from './ActivationScopeCard.tsx';
+
+const COLOR_MODE_LABELS: Record<SideVeilConfig['panel']['colorMode'], string> = {
+  system: '跟随系统',
+  light: '浅色',
+  dark: '深色',
+};
 
 /** Props for the Control Plane appearance, blur geometry, and scope settings tab. */
 export interface AppearanceScopeTabProps {
@@ -56,7 +63,7 @@ export function AppearanceScopeTab({
 
   return (
     <div className="space-y-4">
-      <div className="pochita-adaptive-grid">
+      <div className="gk-adaptive-grid">
         <Card>
           <CardHeader>
             <div>
@@ -71,19 +78,23 @@ export function AppearanceScopeTab({
             />
             <div className="flex flex-wrap items-center gap-2 pt-1 text-xs text-[var(--text-secondary)]">
               <span>当前：</span>
-              <Badge variant="accent">{config.panel.themeId}</Badge>
-              <Badge variant="neutral">{config.panel.colorMode}</Badge>
+              <Badge variant="accent">
+                {THEME_REGISTRY[config.panel.themeId]?.name ?? 'Frosted Glass'}
+              </Badge>
+              <Badge variant="neutral">
+                {COLOR_MODE_LABELS[config.panel.colorMode] ?? '跟随系统'}
+              </Badge>
               <Button
                 size="sm"
                 variant="ghost"
                 onClick={() => {
-                  setThemeId('coloros-glass');
+                  setThemeId('frosted-glass');
                   setColorMode('system');
                   onChange((prev) => ({
                     ...prev,
                     panel: {
                       ...prev.panel,
-                      themeId: 'coloros-glass',
+                      themeId: 'frosted-glass',
                       colorMode: 'system',
                     },
                   }));

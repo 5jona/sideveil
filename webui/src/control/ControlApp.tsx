@@ -284,7 +284,7 @@ export function ControlApp() {
   return (
     <BridgeProvider options={bridgeOptions}>
       <ThemeProvider
-        defaultTheme="coloros-glass"
+        defaultTheme="frosted-glass"
         defaultColorMode="system"
         defaultSurfaceMode="standalone"
       >

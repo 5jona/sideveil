@@ -164,7 +164,7 @@ function PanelWorkbench({
               onThemeChange={(nextTheme) => handleThemePatch({ themeId: nextTheme })}
               onColorModeChange={(nextMode) => handleThemePatch({ colorMode: nextMode })}
             />
-            <div className="pochita-divider" />
+            <div className="gk-divider" />
             <SettingRow
               variant="plain"
               title="跨窗毛玻璃"

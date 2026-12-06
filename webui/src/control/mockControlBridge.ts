@@ -81,7 +81,7 @@ function getMockSnapshot(fgPkg = 'me.weishu.kernelsu'): PluginsSnapshot {
 
 function readMockStoredConfig(): SideVeilConfig {
   try {
-    const raw = window.localStorage.getItem(`pochita:mockfs:sideveil-control:${CONFIG_PATH}`);
+    const raw = window.localStorage.getItem(`sideveil:mockfs:control:${CONFIG_PATH}`);
     if (raw) return JSON.parse(raw) as SideVeilConfig;
   } catch {
     // Ignore storage read issues.

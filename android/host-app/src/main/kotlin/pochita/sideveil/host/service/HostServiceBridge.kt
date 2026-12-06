@@ -83,7 +83,7 @@ class HostServiceBridge(
         themeId: String,
         colorScheme: String,
     ) {
-        if (themeId != SideVeilThemes.COLOROS_GLASS && themeId != SideVeilThemes.MODERN_SAAS_DARK) {
+        if (themeId != SideVeilThemes.FROSTED_GLASS && themeId != SideVeilThemes.MODERN_SAAS_DARK) {
             Log.w(TAG, "Ignored disallowed themeId in onSyncAppearance: $themeId")
             return
         }

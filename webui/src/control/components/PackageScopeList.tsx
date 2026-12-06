@@ -43,7 +43,7 @@ export function PackageScopeList({
   };
 
   return (
-    <div className="pochita-card-elevated space-y-2.5 p-3.5">
+    <div className="gk-card-elevated space-y-2.5 p-3.5">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
           <div className="text-xs font-medium text-[var(--text-primary)]">

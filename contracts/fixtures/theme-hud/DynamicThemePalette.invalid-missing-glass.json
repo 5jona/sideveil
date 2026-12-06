@@ -2,7 +2,7 @@
   "$def": "DynamicThemePalette",
   "invalid": true,
   "data": {
-    "themeId": "coloros-glass",
+    "themeId": "frosted-glass",
     "isDark": true,
     "seedArgb": 4281908728,
     "lumaHint": 0.35,

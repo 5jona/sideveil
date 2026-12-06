@@ -430,8 +430,8 @@
       "kotlinObject": "SideVeilThemes",
       "tsName": "SIDEVEIL_THEMES",
       "items": {
-        "COLOROS_GLASS": {
-          "value": "coloros-glass",
+        "FROSTED_GLASS": {
+          "value": "frosted-glass",
           "type": "string"
         },
         "MODERN_SAAS_DARK": {

@@ -25,7 +25,7 @@
         "PANEL_WIDTH_DP": { "value": 340, "type": "i32" },
         "PANEL_HEIGHT_PERCENT": { "value": 72, "type": "i32" },
         "PANEL_CORNER_RADIUS_DP": { "value": 22, "type": "i32" },
-        "PANEL_THEME_ID": { "value": "coloros-glass", "type": "string" },
+        "PANEL_THEME_ID": { "value": "frosted-glass", "type": "string" },
         "PANEL_COLOR_MODE": { "value": "system", "type": "string" },
         "PANEL_NATIVE_BLUR_ENABLED": { "value": true, "type": "bool" },
         "PANEL_BLUR_RADIUS_PX": { "value": 160, "type": "i32" },

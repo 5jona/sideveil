@@ -36,7 +36,7 @@ test('DEFAULT_CONFIG conforms to expected structural and numerical bounds', () =
   assert.ok(DEFAULT_CONFIG.panel.heightPercent >= 40 && DEFAULT_CONFIG.panel.heightPercent <= 92);
   assert.ok(DEFAULT_CONFIG.panel.cornerRadiusDp >= 8 && DEFAULT_CONFIG.panel.cornerRadiusDp <= 36);
   assert.ok(
-    DEFAULT_CONFIG.panel.themeId === 'coloros-glass' ||
+    DEFAULT_CONFIG.panel.themeId === 'frosted-glass' ||
       DEFAULT_CONFIG.panel.themeId === 'modern-saas-dark',
   );
   assert.ok(
@@ -88,7 +88,7 @@ test('normalizeSideVeilConfig clamps numerical values to valid ranges', () => {
       widthDp: 100,
       heightPercent: 10,
       cornerRadiusDp: 2,
-      themeId: 'coloros-glass',
+      themeId: 'frosted-glass',
       colorMode: 'system',
       nativeBlurEnabled: false,
       blurRadiusPx: -50,
@@ -178,7 +178,7 @@ test('normalizeSideVeilConfig sanitizes discrete enums and package lists', () =>
   });
 
   assert.equal(sanitized.edge.side, 'right');
-  assert.equal(sanitized.panel.themeId, 'coloros-glass');
+  assert.equal(sanitized.panel.themeId, 'frosted-glass');
   assert.equal(sanitized.panel.colorMode, 'system');
   assert.equal(sanitized.scope.mode, 'allowlist');
   assert.deepEqual(sanitized.scope.allowlist, ['com.foo', 'com.bar']);

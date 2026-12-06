@@ -21,7 +21,7 @@ fn config_without_debug_field_deserializes_with_default_debug() {
         "version": 1,
         "enabled": true,
         "edge": { "side": "left", "topPercent": 40 },
-        "panel": { "themeId": "coloros-glass", "colorMode": "dark" },
+        "panel": { "themeId": "frosted-glass", "colorMode": "dark" },
         "scope": { "mode": "allowlist", "allowlist": ["me.weishu.kernelsu"], "denylist": [] }
     }"#;
     let parsed: SideVeilConfig =
@@ -38,7 +38,7 @@ fn legacy_config_with_runtime_mode_deserializes_cleanly() {
         "version": 1,
         "enabled": true,
         "edge": { "side": "right", "topPercent": 32 },
-        "panel": { "themeId": "coloros-glass", "colorMode": "system" },
+        "panel": { "themeId": "frosted-glass", "colorMode": "system" },
         "scope": { "mode": "allowlist", "allowlist": ["me.weishu.kernelsu"], "denylist": [] },
         "debug": { "webviewDebuggingEnabled": true, "runtimeMode": "debug" }
     }"#;
@@ -98,7 +98,7 @@ fn sanitized_clamps_out_of_bounds_values_and_preserves_debug() {
     assert_eq!(clean.panel.width_dp, 260);
     assert_eq!(clean.panel.height_percent, 92);
     assert_eq!(clean.panel.corner_radius_dp, 8);
-    assert_eq!(clean.panel.theme_id, THEME_COLOROS_GLASS);
+    assert_eq!(clean.panel.theme_id, THEME_FROSTED_GLASS);
     assert_eq!(clean.panel.color_mode, "system");
     assert_eq!(clean.panel.blur_radius_px, 300);
     assert!((clean.panel.scrim_alpha - 0.75).abs() < 1e-6);
@@ -116,7 +116,7 @@ fn partial_appearance_patch_preserves_unspecified_fields() {
         corner_radius_dp: Some(36),
         ..Default::default()
     });
-    assert_eq!(patched.panel.theme_id, THEME_COLOROS_GLASS);
+    assert_eq!(patched.panel.theme_id, THEME_FROSTED_GLASS);
     assert_eq!(patched.panel.color_mode, "dark");
     assert_eq!(patched.panel.corner_radius_dp, 36);
     assert!(patched.panel.native_blur_enabled);

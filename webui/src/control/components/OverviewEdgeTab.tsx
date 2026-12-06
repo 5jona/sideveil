@@ -92,7 +92,7 @@ export function OverviewEdgeTab({ config, status, onChange }: OverviewEdgeTabPro
         </CardContent>
       </Card>
 
-      <div className="pochita-adaptive-grid">
+      <div className="gk-adaptive-grid">
         <Card>
           <CardHeader>
             <div>

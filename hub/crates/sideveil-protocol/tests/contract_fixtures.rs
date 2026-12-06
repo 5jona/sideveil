@@ -7,7 +7,7 @@ use std::path::PathBuf;
 use serde::Serialize;
 use serde::de::DeserializeOwned;
 use serde_json::Value;
-use sideveil_protocol::config::{PanelState, SideVeilConfig, THEME_COLOROS_GLASS};
+use sideveil_protocol::config::{PanelState, SideVeilConfig, THEME_FROSTED_GLASS};
 use sideveil_protocol::generated::protocol_constants::{
     builtin_diagnostic, error_codes, events, hud_defaults, methods, protocol_versions, themes,
 };
@@ -174,7 +174,7 @@ fn plugin_manifest_and_descriptor_fixtures_roundtrip() {
 #[test]
 fn theme_and_hud_fixtures_align_defaults_and_reject_invalid() {
     let palette: DynamicThemePalette = assert_roundtrip("theme-hud/DynamicThemePalette.dark.json");
-    assert_eq!(palette.theme_id, THEME_COLOROS_GLASS);
+    assert_eq!(palette.theme_id, THEME_FROSTED_GLASS);
     assert_eq!(palette.glass.accent_argb, palette.seed_argb);
 
     let bad_palette = read_invalid_data("theme-hud/DynamicThemePalette.invalid-missing-glass.json");

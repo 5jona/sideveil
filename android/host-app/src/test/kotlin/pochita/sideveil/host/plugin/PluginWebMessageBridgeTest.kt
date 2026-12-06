@@ -153,7 +153,7 @@ class PluginWebMessageBridgeTest {
         val origin = "https://strata.manager.plugins.sideveil.local"
         try {
             bridge.resetBeforeLoad()
-            val configFrame = eventEnvelope(SideVeilEvents.CONFIG_UPDATED, """{"config":{"panel":{"themeId":"coloros-glass"}}}""")
+            val configFrame = eventEnvelope(SideVeilEvents.CONFIG_UPDATED, """{"config":{"panel":{"themeId":"frosted-glass"}}}""")
             val paletteFrame = eventEnvelope(SideVeilEvents.THEME_PALETTE_UPDATED, """{"cssTokens":{"--accent":"oklch(0.6 0.2 250)"}}""")
             val networkFrame = eventEnvelope(SideVeilEvents.NETWORK_CONTEXT_CHANGED, """{"transport":"wifi"}""")
             val backendFrame = eventEnvelope(SideVeilEvents.PLUGIN_BACKEND_STATE, """{"pluginId":"strata.manager","state":"online"}""")

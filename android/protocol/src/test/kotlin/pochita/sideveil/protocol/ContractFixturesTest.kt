@@ -111,7 +111,7 @@ class ContractFixturesTest {
     @Test
     fun `theme and hud golden fixtures share identical defaults with Rust`() {
         val palette = assertRoundTrip<DynamicThemePalette>("theme-hud/DynamicThemePalette.dark.json")
-        assertEquals(SideVeilThemes.COLOROS_GLASS, palette.themeId)
+        assertEquals(SideVeilThemes.FROSTED_GLASS, palette.themeId)
         assertEquals(palette.seedArgb, palette.glass.accentArgb)
         assertEquals("#38bdf8", palette.cssTokens["--accent"])
         assertInvalidRejects<DynamicThemePalette>("theme-hud/DynamicThemePalette.invalid-missing-glass.json")

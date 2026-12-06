@@ -8,7 +8,7 @@ import kotlin.math.abs
  * Immutable rendering configuration for [GlassBackdropDrawable].
  */
 data class GlassBackdropStyle(
-    val themeId: String = THEME_COLOROS_GLASS,
+    val themeId: String = THEME_FROSTED_GLASS,
     val isDark: Boolean = true,
     val blurActive: Boolean = true,
     val cornerRadiusPx: Float = 56f,
@@ -33,8 +33,8 @@ data class GlassBackdropStyle(
             this.dynamicOverride == dynamicOverride
 
     companion object {
-        /** Canonical theme identifier for the translucent ColorOS-style glass preset. */
-        val THEME_COLOROS_GLASS: String = SideVeilConfig.DEFAULT.panel.themeId
+        /** Canonical theme identifier for the translucent frosted-glass preset. */
+        val THEME_FROSTED_GLASS: String = SideVeilConfig.DEFAULT.panel.themeId
 
         /** Canonical theme identifier for the low-grain Modern SaaS dark/light preset. */
         const val THEME_MODERN_SAAS_DARK: String = "modern-saas-dark"
@@ -75,7 +75,7 @@ data class GlassOpticalPalette(
 ) {
     companion object {
         /**
-         * ColorOS-derived perimeter fade ratio clamping specular catchlight span
+         * Perimeter fade ratio clamping specular catchlight span
          * relative to the container's half-perimeter `(width + height)`.
          */
         fun computePerimeterFadeRatio(
@@ -89,8 +89,8 @@ data class GlassOpticalPalette(
 
         /** Resolves the optical palette for [style], applying optional [GlassTintOverride]. */
         fun from(style: GlassBackdropStyle): GlassOpticalPalette {
-            val isColorOs = style.themeId == GlassBackdropStyle.THEME_COLOROS_GLASS
-            val base = GlassBackdropPalettes.resolveBase(isColorOs, style.isDark, style.blurActive)
+            val isFrostedGlass = style.themeId == GlassBackdropStyle.THEME_FROSTED_GLASS
+            val base = GlassBackdropPalettes.resolveBase(isFrostedGlass, style.isDark, style.blurActive)
             val dyn = style.dynamicOverride ?: return base
             return applyDynamicTint(base, dyn, style.blurActive)
         }

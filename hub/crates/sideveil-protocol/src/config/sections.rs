@@ -5,7 +5,7 @@ use std::collections::HashSet;
 
 use serde::{Deserialize, Serialize};
 
-use super::{THEME_COLOROS_GLASS, THEME_MODERN_SAAS_DARK};
+use super::{THEME_FROSTED_GLASS, THEME_MODERN_SAAS_DARK};
 use crate::generated::config_bounds::{bounds, defaults};
 
 /// Screen edge where the sidebar trigger handle and panel attach.
@@ -129,7 +129,7 @@ pub struct PanelConfig {
     pub height_percent: i32,
     /// Outer corner radius in dp.
     pub corner_radius_dp: i32,
-    /// Canonical theme preset identifier (`coloros-glass` or `modern-saas-dark`).
+    /// Canonical theme preset identifier (`frosted-glass` or `modern-saas-dark`).
     pub theme_id: String,
     /// Surface polarity preference (`light`, `dark`, or `system`).
     pub color_mode: String,
@@ -147,7 +147,7 @@ impl Default for PanelConfig {
             width_dp: defaults::PANEL_WIDTH_DP,
             height_percent: defaults::PANEL_HEIGHT_PERCENT,
             corner_radius_dp: defaults::PANEL_CORNER_RADIUS_DP,
-            theme_id: THEME_COLOROS_GLASS.to_owned(),
+            theme_id: THEME_FROSTED_GLASS.to_owned(),
             color_mode: defaults::PANEL_COLOR_MODE.to_owned(),
             native_blur_enabled: defaults::PANEL_NATIVE_BLUR_ENABLED,
             blur_radius_px: defaults::PANEL_BLUR_RADIUS_PX,
@@ -161,8 +161,8 @@ impl PanelConfig {
     #[must_use]
     pub fn sanitized(&self) -> Self {
         let theme_id = match self.theme_id.as_str() {
-            THEME_COLOROS_GLASS | THEME_MODERN_SAAS_DARK => self.theme_id.clone(),
-            _ => THEME_COLOROS_GLASS.to_owned(),
+            THEME_FROSTED_GLASS | THEME_MODERN_SAAS_DARK => self.theme_id.clone(),
+            _ => THEME_FROSTED_GLASS.to_owned(),
         };
         let color_mode = match self.color_mode.as_str() {
             "light" | "dark" | "system" => self.color_mode.clone(),

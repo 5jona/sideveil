@@ -188,7 +188,7 @@ function NativePerfHudWorkbench() {
                 />
               }
             />
-            <div className="pochita-divider" />
+            <div className="gk-divider" />
             <SettingRow
               variant="plain"
               title="点击穿透"
@@ -244,7 +244,7 @@ export function NativePerfHudApp() {
       bridgeOptions={bridgeOptions}
     >
       <ThemeProvider
-        defaultTheme="coloros-glass"
+        defaultTheme="frosted-glass"
         defaultColorMode="system"
         defaultSurfaceMode="native-glass"
         syncEnabled={false}

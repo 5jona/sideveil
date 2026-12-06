@@ -87,7 +87,7 @@ data class PanelConfig(
     val widthDp: Int = SideVeilConfigDefaults.PANEL_WIDTH_DP,
     val heightPercent: Int = SideVeilConfigDefaults.PANEL_HEIGHT_PERCENT,
     val cornerRadiusDp: Int = SideVeilConfigDefaults.PANEL_CORNER_RADIUS_DP,
-    val themeId: String = SideVeilThemes.COLOROS_GLASS,
+    val themeId: String = SideVeilThemes.FROSTED_GLASS,
     val colorMode: String = SideVeilConfigDefaults.PANEL_COLOR_MODE,
     val nativeBlurEnabled: Boolean = SideVeilConfigDefaults.PANEL_NATIVE_BLUR_ENABLED,
     val blurRadiusPx: Int = SideVeilConfigDefaults.PANEL_BLUR_RADIUS_PX,
@@ -96,8 +96,8 @@ data class PanelConfig(
     fun sanitized(): PanelConfig {
         val validTheme =
             when (themeId) {
-                SideVeilThemes.COLOROS_GLASS, SideVeilThemes.MODERN_SAAS_DARK -> themeId
-                else -> SideVeilThemes.COLOROS_GLASS
+                SideVeilThemes.FROSTED_GLASS, SideVeilThemes.MODERN_SAAS_DARK -> themeId
+                else -> SideVeilThemes.FROSTED_GLASS
             }
         val validColorMode =
             when (colorMode) {

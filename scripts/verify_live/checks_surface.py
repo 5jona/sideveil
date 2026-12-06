@@ -12,7 +12,7 @@ def verify_live_appearance(dev: DeviceRunner) -> None:
         dev.ctl_json(["open"])
         time.sleep(0.7)
         for patch in (
-            {"themeId": "coloros-glass", "colorMode": "light", "nativeBlurEnabled": True},
+            {"themeId": "frosted-glass", "colorMode": "light", "nativeBlurEnabled": True},
             {"themeId": "modern-saas-dark", "colorMode": "dark", "nativeBlurEnabled": True},
             {"nativeBlurEnabled": False},
         ):

@@ -238,7 +238,7 @@ export function VelloScopeApp() {
       bridgeOptions={bridgeOptions}
     >
       <ThemeProvider
-        defaultTheme="coloros-glass"
+        defaultTheme="frosted-glass"
         defaultColorMode="system"
         defaultSurfaceMode="native-glass"
         syncEnabled={false}

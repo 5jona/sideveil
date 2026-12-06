@@ -121,7 +121,7 @@ data class PanelCommandPayload(
  */
 @Serializable
 data class ContainerThemePayload(
-    val themeId: String = SideVeilThemes.COLOROS_GLASS,
+    val themeId: String = SideVeilThemes.FROSTED_GLASS,
     val colorScheme: String = "dark",
     val wantsNativeBlur: Boolean? = null,
     val cornerRadiusPx: Int? = null,

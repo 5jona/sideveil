@@ -21,7 +21,7 @@ export function PanelThemedContainer({
 
   return (
     <ThemeProvider
-      defaultTheme="coloros-glass"
+      defaultTheme="frosted-glass"
       defaultColorMode="system"
       defaultSurfaceMode="native-glass"
       syncEnabled={hydrated}

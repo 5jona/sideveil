@@ -46,7 +46,7 @@ class BlurRadiusCommitTrackerTest {
     fun `glass backdrop style matches respects epsilon and field deltas`() {
         val base =
             GlassBackdropStyle(
-                themeId = GlassBackdropStyle.THEME_COLOROS_GLASS,
+                themeId = GlassBackdropStyle.THEME_FROSTED_GLASS,
                 isDark = true,
                 blurActive = true,
                 cornerRadiusPx = 56f,
@@ -55,7 +55,7 @@ class BlurRadiusCommitTrackerTest {
 
         assertTrue(
             base.matches(
-                themeId = GlassBackdropStyle.THEME_COLOROS_GLASS,
+                themeId = GlassBackdropStyle.THEME_FROSTED_GLASS,
                 isDark = true,
                 blurActive = true,
                 cornerRadiusPx = 56.0005f,
@@ -64,7 +64,7 @@ class BlurRadiusCommitTrackerTest {
         )
         assertFalse(
             base.matches(
-                themeId = GlassBackdropStyle.THEME_COLOROS_GLASS,
+                themeId = GlassBackdropStyle.THEME_FROSTED_GLASS,
                 isDark = true,
                 blurActive = true,
                 cornerRadiusPx = 56.5f,
@@ -73,7 +73,7 @@ class BlurRadiusCommitTrackerTest {
         )
         assertFalse(
             base.matches(
-                themeId = GlassBackdropStyle.THEME_COLOROS_GLASS,
+                themeId = GlassBackdropStyle.THEME_FROSTED_GLASS,
                 isDark = false,
                 blurActive = true,
                 cornerRadiusPx = 56f,
@@ -82,7 +82,7 @@ class BlurRadiusCommitTrackerTest {
         )
         assertFalse(
             base.matches(
-                themeId = GlassBackdropStyle.THEME_COLOROS_GLASS,
+                themeId = GlassBackdropStyle.THEME_FROSTED_GLASS,
                 isDark = true,
                 blurActive = true,
                 cornerRadiusPx = 56f,

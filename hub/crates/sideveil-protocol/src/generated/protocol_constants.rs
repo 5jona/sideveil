@@ -117,7 +117,7 @@ pub mod error_codes {
 
 /// Canonical allowlisted SideVeil theme identifiers.
 pub mod themes {
-    pub const COLOROS_GLASS: &str = "coloros-glass";
+    pub const FROSTED_GLASS: &str = "frosted-glass";
     pub const MODERN_SAAS_DARK: &str = "modern-saas-dark";
 }
 

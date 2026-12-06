@@ -32,7 +32,7 @@ internal class PanelBackdropController(
         get() = context.resources.displayMetrics.density
     private val backdropDrawable = GlassBackdropDrawable(density)
 
-    var themeId: String = GlassBackdropStyle.THEME_COLOROS_GLASS
+    var themeId: String = GlassBackdropStyle.THEME_FROSTED_GLASS
         private set
     var colorScheme: String = resolveSystemScheme()
         private set

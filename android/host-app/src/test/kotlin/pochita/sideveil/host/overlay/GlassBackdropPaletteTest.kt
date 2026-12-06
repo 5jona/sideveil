@@ -7,7 +7,7 @@ import org.junit.Test
 class GlassBackdropPaletteTest {
     @Test
     fun `all theme and mode palettes maintain valid color and alpha ranges`() {
-        val themes = listOf(GlassBackdropStyle.THEME_COLOROS_GLASS, GlassBackdropStyle.THEME_MODERN_SAAS_DARK)
+        val themes = listOf(GlassBackdropStyle.THEME_FROSTED_GLASS, GlassBackdropStyle.THEME_MODERN_SAAS_DARK)
         for (theme in themes) {
             for (isDark in listOf(true, false)) {
                 for (blurActive in listOf(true, false)) {
@@ -40,19 +40,19 @@ class GlassBackdropPaletteTest {
     }
 
     @Test
-    fun `coloros glass uses low-turbidity translucent veil and stronger directional rim than saas`() {
-        val colorOsDark =
+    fun `frosted glass uses low-turbidity translucent veil and stronger directional rim than saas`() {
+        val frostedDark =
             GlassOpticalPalette.from(
-                GlassBackdropStyle(themeId = GlassBackdropStyle.THEME_COLOROS_GLASS, isDark = true, blurActive = true),
+                GlassBackdropStyle(themeId = GlassBackdropStyle.THEME_FROSTED_GLASS, isDark = true, blurActive = true),
             )
         val saasDark =
             GlassOpticalPalette.from(
                 GlassBackdropStyle(themeId = GlassBackdropStyle.THEME_MODERN_SAAS_DARK, isDark = true, blurActive = true),
             )
-        assertTrue(colorOsDark.tintTopA < saasDark.tintTopA)
-        assertTrue(colorOsDark.rimNearAlpha > colorOsDark.rimFarAlpha)
-        assertTrue(colorOsDark.rimNearAlpha > saasDark.rimNearAlpha)
-        assertEquals(0.008f, colorOsDark.grainStrength, 0.0001f)
+        assertTrue(frostedDark.tintTopA < saasDark.tintTopA)
+        assertTrue(frostedDark.rimNearAlpha > frostedDark.rimFarAlpha)
+        assertTrue(frostedDark.rimNearAlpha > saasDark.rimNearAlpha)
+        assertEquals(0.008f, frostedDark.grainStrength, 0.0001f)
     }
 
     @Test

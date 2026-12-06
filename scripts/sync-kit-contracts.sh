@@ -6,7 +6,7 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd "${SCRIPT_DIR}/.." && pwd)"
 SRC_DIR="${REPO_ROOT}/contracts/generated/ts"
 
-RAW_KIT_ROOT="${1:-${POCHITA_KIT_ROOT:-${REPO_ROOT}/../../../gojona-kit}}"
+RAW_KIT_ROOT="${1:-${GOJONA_KIT_ROOT:-${REPO_ROOT}/../../../gojona-kit}}"
 if [ ! -d "${RAW_KIT_ROOT}" ]; then
     echo "[!] Error: gojona-kit directory not found: ${RAW_KIT_ROOT}" >&2
     echo "Usage: bash scripts/sync-kit-contracts.sh [path/to/gojona-kit]" >&2

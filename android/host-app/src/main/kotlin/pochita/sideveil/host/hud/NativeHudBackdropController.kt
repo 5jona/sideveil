@@ -33,7 +33,7 @@ internal class NativeHudBackdropController(
     val backdropDrawable = GlassBackdropDrawable(densityProvider())
 
     private var panelConfig = PanelConfig()
-    private var themeId = GlassBackdropStyle.THEME_COLOROS_GLASS
+    private var themeId = GlassBackdropStyle.THEME_FROSTED_GLASS
     private var isDark = true
     private var systemBlurSupported = runCatching { windowManager.isCrossWindowBlurEnabled }.getOrDefault(false)
     private var dynamicTint: GlassTintOverride? = null

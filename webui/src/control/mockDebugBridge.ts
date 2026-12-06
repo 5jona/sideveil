@@ -5,10 +5,7 @@ import { MOCK_HOST_PID } from './mockPluginFixtures.ts';
 
 function writeMockStoredConfig(next: SideVeilConfig): void {
   try {
-    window.localStorage.setItem(
-      `pochita:mockfs:sideveil-control:${CONFIG_PATH}`,
-      JSON.stringify(next),
-    );
+    window.localStorage.setItem(`sideveil:mockfs:control:${CONFIG_PATH}`, JSON.stringify(next));
   } catch {
     // Ignore storage write issues in preview mode or headless Node tests.
   }

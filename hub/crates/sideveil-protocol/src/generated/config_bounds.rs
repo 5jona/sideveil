@@ -19,7 +19,7 @@ pub mod defaults {
     pub const PANEL_WIDTH_DP: i32 = 340;
     pub const PANEL_HEIGHT_PERCENT: i32 = 72;
     pub const PANEL_CORNER_RADIUS_DP: i32 = 22;
-    pub const PANEL_THEME_ID: &str = "coloros-glass";
+    pub const PANEL_THEME_ID: &str = "frosted-glass";
     pub const PANEL_COLOR_MODE: &str = "system";
     pub const PANEL_NATIVE_BLUR_ENABLED: bool = true;
     pub const PANEL_BLUR_RADIUS_PX: i32 = 160;

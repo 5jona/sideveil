@@ -6,7 +6,7 @@
 
 use std::collections::BTreeMap;
 
-use sideveil_protocol::config::THEME_COLOROS_GLASS;
+use sideveil_protocol::config::THEME_FROSTED_GLASS;
 use sideveil_protocol::theme::{DynamicThemePalette, GlassTintOverride};
 use vello_cpu::color::{LinearSrgb, Oklch, OpaqueColor, Srgb};
 
@@ -24,7 +24,7 @@ pub fn synthesize_glass_palette(
     } else {
         0.5
     };
-    let is_coloros = theme_id == THEME_COLOROS_GLASS;
+    let is_frosted_glass = theme_id == THEME_FROSTED_GLASS;
 
     let seed_srgb = srgb_from_argb(seed_argb);
     let seed_oklch: OpaqueColor<Oklch> = seed_srgb.convert();
@@ -46,10 +46,10 @@ pub fn synthesize_glass_palette(
     let accent_fg_srgb = pick_contrasting_fg(accent_srgb);
 
     // Subtle frosted-glass veil tints modulated by backdrop luma hint.
-    let glass_chroma = (if is_coloros { 0.024 } else { 0.014 }) * chroma_factor;
+    let glass_chroma = (if is_frosted_glass { 0.024 } else { 0.014 }) * chroma_factor;
     let (top_l, bot_l, top_a, bot_a) = if is_dark {
         let luma_boost = luma * 0.08;
-        if is_coloros {
+        if is_frosted_glass {
             (
                 0.27,
                 0.19,
@@ -66,7 +66,7 @@ pub fn synthesize_glass_palette(
         }
     } else {
         let dark_bg_boost = (1.0 - luma) * 0.10;
-        if is_coloros {
+        if is_frosted_glass {
             (
                 0.985,
                 0.96,
@@ -89,7 +89,7 @@ pub fn synthesize_glass_palette(
         oklch_to_srgb(0.96, 0.02 * chroma_factor, hue)
     } else {
         oklch_to_srgb(
-            if is_coloros { 0.99 } else { 0.30 },
+            if is_frosted_glass { 0.99 } else { 0.30 },
             0.02 * chroma_factor,
             hue,
         )
@@ -256,7 +256,7 @@ mod tests {
         ];
         for seed in extreme_seeds {
             for is_dark in [true, false] {
-                let pal = synthesize_glass_palette(seed, 0.5, is_dark, THEME_COLOROS_GLASS);
+                let pal = synthesize_glass_palette(seed, 0.5, is_dark, THEME_FROSTED_GLASS);
                 let accent = srgb_from_argb(pal.glass.accent_argb);
                 let fg_hex = pal.css_tokens.get("--accent-fg").expect("--accent-fg");
                 let fg = if fg_hex == "#ffffff" {
@@ -278,8 +278,8 @@ mod tests {
 
     #[test]
     fn adapts_veil_alpha_to_backdrop_luma_hint() {
-        let on_dark_bg = synthesize_glass_palette(0xFF38BDF8, 0.1, true, THEME_COLOROS_GLASS);
-        let on_bright_bg = synthesize_glass_palette(0xFF38BDF8, 0.95, true, THEME_COLOROS_GLASS);
+        let on_dark_bg = synthesize_glass_palette(0xFF38BDF8, 0.1, true, THEME_FROSTED_GLASS);
+        let on_bright_bg = synthesize_glass_palette(0xFF38BDF8, 0.95, true, THEME_FROSTED_GLASS);
         let alpha_dark = (on_dark_bg.glass.tint_top_argb >> 24) & 0xFF;
         let alpha_bright = (on_bright_bg.glass.tint_top_argb >> 24) & 0xFF;
         assert!(alpha_bright > alpha_dark);

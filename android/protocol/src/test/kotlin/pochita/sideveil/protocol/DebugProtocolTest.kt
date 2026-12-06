@@ -189,7 +189,7 @@ class DebugProtocolTest {
         DebugAgslSnapshot(
             shaderCompiled = true,
             fallbackActive = false,
-            themeId = "coloros-glass",
+            themeId = "frosted-glass",
             isDark = true,
             blurActive = true,
             cornerRadiusPx = 66f,

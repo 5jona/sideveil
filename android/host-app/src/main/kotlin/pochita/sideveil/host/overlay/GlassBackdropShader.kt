@@ -132,7 +132,7 @@ internal object GlassBackdropShader {
             float fineNoise = (randomNoise(coord) - 0.5) * uGrainStrength * 1.4;
             col.rgb = clamp(col.rgb + float3(fineNoise), 0.0, 1.0);
 
-            // Fresnel inner edge glow modulated by ColorOS-style 0.8% soft-light frosted grain.
+            // Fresnel inner edge glow modulated by 0.8% soft-light frosted grain.
             if (uInnerGlow.a > 1e-4 && uInnerGlowRange > 0.5) {
                 float edgeBand = smoothstep(-uInnerGlowRange, 0.0, d);
                 float shaped = pow(max(edgeBand, 1e-6), 3.5) * 0.5 + edgeBand * 0.5;

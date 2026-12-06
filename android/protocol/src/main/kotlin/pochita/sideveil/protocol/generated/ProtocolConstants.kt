@@ -118,7 +118,7 @@ object SideVeilErrorCodes {
 
 /** Canonical allowlisted SideVeil theme identifiers. */
 object SideVeilThemes {
-    const val COLOROS_GLASS: String = "coloros-glass"
+    const val FROSTED_GLASS: String = "frosted-glass"
     const val MODERN_SAAS_DARK: String = "modern-saas-dark"
 }
 

@@ -58,7 +58,7 @@ test('generated method, event, error code, and theme registries are complete acr
   assert.equal(SIDEVEIL_EVENTS.CONTAINER_CLICK_THROUGH_CHANGED, 'container.clickThroughChanged');
   assert.equal(SIDEVEIL_EVENTS.PANEL_VISIBILITY_CHANGED, 'panel.visibilityChanged');
   assert.equal(SIDEVEIL_EVENTS.APPEARANCE_CHANGED, 'appearance.changed');
-  assert.equal(SIDEVEIL_THEMES.COLOROS_GLASS, 'coloros-glass');
+  assert.equal(SIDEVEIL_THEMES.FROSTED_GLASS, 'frosted-glass');
   assert.equal(SIDEVEIL_THEMES.MODERN_SAAS_DARK, 'modern-saas-dark');
   assert.equal(SIDEVEIL_HUD_DEFAULTS.DEFAULT_TEXT_COLOR_ARGB, 0xfff1f5f9);
   assert.equal(SIDEVEIL_TIMEOUT_BOUNDS.MAX_PLUGIN_INVOKE_MS, 60_000);

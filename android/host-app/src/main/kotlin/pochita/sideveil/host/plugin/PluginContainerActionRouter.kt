@@ -28,7 +28,7 @@ sealed interface ContainerActionResult {
  * [ContainerActionResult] outcomes for JSON-RPC error propagation.
  */
 object PluginContainerActionRouter {
-    private val ALLOWED_THEMES = setOf(SideVeilThemes.COLOROS_GLASS, SideVeilThemes.MODERN_SAAS_DARK)
+    private val ALLOWED_THEMES = setOf(SideVeilThemes.FROSTED_GLASS, SideVeilThemes.MODERN_SAAS_DARK)
     private val ALLOWED_COLOR_SCHEMES = setOf("light", "dark")
 
     fun dispatch(

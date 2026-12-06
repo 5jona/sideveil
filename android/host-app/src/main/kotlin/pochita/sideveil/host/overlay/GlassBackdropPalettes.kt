@@ -4,25 +4,25 @@ import kotlin.math.roundToInt
 
 /**
  * Static optical color and specular rim presets for [GlassOpticalPalette] across
- * `coloros-glass` and `modern-saas-dark` themes in dark/light and blur/opaque modes.
+ * `frosted-glass` and `modern-saas-dark` themes in dark/light and blur/opaque modes.
  */
 internal object GlassBackdropPalettes {
     fun resolveBase(
-        isColorOs: Boolean,
+        isFrostedGlass: Boolean,
         isDark: Boolean,
         blurActive: Boolean,
     ): GlassOpticalPalette =
         if (blurActive) {
-            if (isColorOs) colorOsBlurPalette(isDark) else saasBlurPalette(isDark)
+            if (isFrostedGlass) frostedBlurPalette(isDark) else saasBlurPalette(isDark)
         } else {
-            if (isColorOs) colorOsOpaquePalette(isDark) else saasOpaquePalette(isDark)
+            if (isFrostedGlass) frostedOpaquePalette(isDark) else saasOpaquePalette(isDark)
         }
 
-    private fun colorOsBlurPalette(isDark: Boolean): GlassOpticalPalette = if (isDark) COLOROS_BLUR_DARK else COLOROS_BLUR_LIGHT
+    private fun frostedBlurPalette(isDark: Boolean): GlassOpticalPalette = if (isDark) FROSTED_BLUR_DARK else FROSTED_BLUR_LIGHT
 
     private fun saasBlurPalette(isDark: Boolean): GlassOpticalPalette = if (isDark) SAAS_BLUR_DARK else SAAS_BLUR_LIGHT
 
-    private fun colorOsOpaquePalette(isDark: Boolean): GlassOpticalPalette = if (isDark) COLOROS_OPAQUE_DARK else COLOROS_OPAQUE_LIGHT
+    private fun frostedOpaquePalette(isDark: Boolean): GlassOpticalPalette = if (isDark) FROSTED_OPAQUE_DARK else FROSTED_OPAQUE_LIGHT
 
     private fun saasOpaquePalette(isDark: Boolean): GlassOpticalPalette = if (isDark) SAAS_OPAQUE_DARK else SAAS_OPAQUE_LIGHT
 
@@ -36,7 +36,7 @@ internal object GlassBackdropPalettes {
         return (a shl 24) or ((r and 0xFF) shl 16) or ((g and 0xFF) shl 8) or (b and 0xFF)
     }
 
-    private val COLOROS_BLUR_DARK =
+    private val FROSTED_BLUR_DARK =
         GlassOpticalPalette(
             tintTopR = 44f / 255f,
             tintTopG = 44f / 255f,
@@ -66,7 +66,7 @@ internal object GlassBackdropPalettes {
             fallbackStrokeArgb = argb(0.32f, 255, 255, 255),
         )
 
-    private val COLOROS_BLUR_LIGHT =
+    private val FROSTED_BLUR_LIGHT =
         GlassOpticalPalette(
             tintTopR = 252f / 255f,
             tintTopG = 253f / 255f,
@@ -156,7 +156,7 @@ internal object GlassBackdropPalettes {
             fallbackStrokeArgb = argb(0.16f, 30, 41, 59),
         )
 
-    private val COLOROS_OPAQUE_DARK =
+    private val FROSTED_OPAQUE_DARK =
         GlassOpticalPalette(
             tintTopR = 24f / 255f,
             tintTopG = 28f / 255f,
@@ -186,7 +186,7 @@ internal object GlassBackdropPalettes {
             fallbackStrokeArgb = argb(0.18f, 255, 255, 255),
         )
 
-    private val COLOROS_OPAQUE_LIGHT =
+    private val FROSTED_OPAQUE_LIGHT =
         GlassOpticalPalette(
             tintTopR = 242f / 255f,
             tintTopG = 245f / 255f,

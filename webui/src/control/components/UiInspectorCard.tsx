@@ -6,6 +6,8 @@ import {
   CardDescription,
   CardHeader,
   CardTitle,
+  THEME_REGISTRY,
+  type ThemeId,
 } from '@gojona/ui';
 import { Activity, Cpu, Layers, Monitor, RotateCcw, ScanSearch } from 'lucide-react';
 import type { DebugInspectUiSnapshot, DebugWebViewSnapshot } from '../../shared/types.ts';
@@ -34,6 +36,10 @@ function panelStateLabel(state: string): string {
   if (state === 'open') return '已展开';
   if (state === 'dragging') return '拖拽中';
   return '已收起';
+}
+
+function resolveThemeName(themeId: string): string {
+  return (THEME_REGISTRY as Record<string, { name?: string }>)[themeId as ThemeId]?.name ?? themeId;
 }
 
 function WebViewRow({ item }: { item: DebugWebViewSnapshot }) {
@@ -180,7 +186,8 @@ export function UiInspectorCard({
                   {snapshot.panel.targetBlurRadiusPx} px）
                 </div>
                 <div className="text-[11px] text-[var(--text-secondary)]">
-                  模糊激活：{snapshot.agsl.blurActive ? '是' : '否'} · 主题 {snapshot.agsl.themeId}
+                  模糊激活：{snapshot.agsl.blurActive ? '是' : '否'} · 主题{' '}
+                  {resolveThemeName(snapshot.agsl.themeId)}
                 </div>
               </div>
 

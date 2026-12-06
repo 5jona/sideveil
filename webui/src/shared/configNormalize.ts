@@ -22,7 +22,7 @@ export const DEFAULT_CONFIG: SideVeilConfig = {
     widthDp: SIDEVEIL_CONFIG_DEFAULTS.PANEL_WIDTH_DP,
     heightPercent: SIDEVEIL_CONFIG_DEFAULTS.PANEL_HEIGHT_PERCENT,
     cornerRadiusDp: SIDEVEIL_CONFIG_DEFAULTS.PANEL_CORNER_RADIUS_DP,
-    themeId: SIDEVEIL_THEMES.COLOROS_GLASS,
+    themeId: SIDEVEIL_THEMES.FROSTED_GLASS,
     colorMode: SIDEVEIL_CONFIG_DEFAULTS.PANEL_COLOR_MODE as ColorMode,
     nativeBlurEnabled: SIDEVEIL_CONFIG_DEFAULTS.PANEL_NATIVE_BLUR_ENABLED,
     blurRadiusPx: SIDEVEIL_CONFIG_DEFAULTS.PANEL_BLUR_RADIUS_PX,
@@ -120,7 +120,7 @@ export function normalizeSideVeilConfig(
       themeId:
         panel?.themeId === SIDEVEIL_THEMES.MODERN_SAAS_DARK
           ? SIDEVEIL_THEMES.MODERN_SAAS_DARK
-          : SIDEVEIL_THEMES.COLOROS_GLASS,
+          : SIDEVEIL_THEMES.FROSTED_GLASS,
       colorMode:
         panel?.colorMode === 'light' || panel?.colorMode === 'dark' ? panel.colorMode : 'system',
       nativeBlurEnabled: panel?.nativeBlurEnabled ?? DEFAULT_CONFIG.panel.nativeBlurEnabled,

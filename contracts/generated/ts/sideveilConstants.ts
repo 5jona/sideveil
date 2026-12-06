@@ -116,7 +116,7 @@ export const SIDEVEIL_ERROR_CODES = {
 
 /** Canonical allowlisted SideVeil theme identifiers. */
 export const SIDEVEIL_THEMES = {
-  COLOROS_GLASS: 'coloros-glass',
+  FROSTED_GLASS: 'frosted-glass',
   MODERN_SAAS_DARK: 'modern-saas-dark',
 } as const;
 

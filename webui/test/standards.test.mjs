@@ -56,7 +56,7 @@ test('webui source files never bypass @gojona/bridge or hardcode FPS ceilings', 
   }
 });
 
-test('bundled example plugin web outputs are compiled Vite + Pochita bundles with aligned manifests', () => {
+test('bundled example plugin web outputs are compiled Vite + Gojona Kit bundles with aligned manifests', () => {
   const bundledPlugins = [
     {
       dir: path.join(REPO_ROOT, 'examples/vello-vector-scope'),
@@ -85,7 +85,7 @@ test('bundled example plugin web outputs are compiled Vite + Pochita bundles wit
 
     const html = fs.readFileSync(htmlPath, 'utf8');
     assert.match(html, /<meta\s+name="color-scheme"\s+content="light dark"/i);
-    assert.ok(html.includes('pochita:color-scheme'), `${htmlPath} missing theme bootstrap script`);
+    assert.ok(html.includes('gojona:color-scheme'), `${htmlPath} missing theme bootstrap script`);
     assert.match(
       html,
       /<script\s+type="module"\s+crossorigin\s+src="\.\/assets\/[^"]+\.js"><\/script>/,
@@ -97,7 +97,7 @@ test('bundled example plugin web outputs are compiled Vite + Pochita bundles wit
       `${htmlPath} must reference compiled Vite CSS asset`,
     );
 
-    // Only the single synchronous Pochita theme bootstrap inline script is permitted.
+    // Only the single synchronous Gojona Kit theme bootstrap inline script is permitted.
     const inlineScripts = [...html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/gi)].filter(
       (match) => !/\bsrc=/i.test(match[0]) && match[1].trim().length > 0,
     );
@@ -106,7 +106,7 @@ test('bundled example plugin web outputs are compiled Vite + Pochita bundles wit
       1,
       `${htmlPath} must not contain hand-coded inline business scripts`,
     );
-    assert.ok(inlineScripts[0][1].includes('pochita:color-scheme'));
+    assert.ok(inlineScripts[0][1].includes('gojona:color-scheme'));
   }
 });
 
