@@ -5,7 +5,7 @@ Use this document as the primary codebase navigation map; empirical Android 16+ 
 
 ## 1. Four-Layer System Topology
 
-SideVeil separates privileges, hidden Android APIs, overlay window rendering, and plugin code across four strictly isolated layers backed by a shared Scheme C contract registry (`contracts/`):
+SideVeil separates privileges, hidden Android APIs, overlay window rendering, and plugin code across four strictly isolated layers backed by a shared contract registry (`contracts/`):
 
 ```text
 +------------------------------------------------------------------------------+
@@ -39,7 +39,7 @@ SideVeil separates privileges, hidden Android APIs, overlay window rendering, an
 
 ## 2. Repository Navigation Map
 
-### Cross-Language Contracts & Scheme C Codegen
+### Cross-Language Contracts & Codegen
 
 | Path | Generator / Gate | Generated Targets & Role |
 | --- | --- | --- |

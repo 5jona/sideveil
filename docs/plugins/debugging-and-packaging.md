@@ -19,7 +19,7 @@ const mock = new MockTransport({
 const client = createSideVeilClient(createBridge({ pluginId: 'com.example.demo', mockTransport: mock }));
 ```
 
-In browser preview mode, `window.__POCHITA_DEBUG__.emitHostEvent(event, payload)` lets you simulate `host.ready`, `theme.paletteUpdated`, `panel.visibility`, and `scope.changed` directly from DevTools.
+In browser preview mode, `window.__GOJONA_DEBUG__.emitHostEvent(event, payload)` lets you simulate `host.ready`, `theme.paletteUpdated`, `panel.visibility`, and `scope.changed` directly from DevTools.
 
 ## 2. Live Device Hot-Reload (`devServerUrl`) & CDP
 

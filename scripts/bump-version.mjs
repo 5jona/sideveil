@@ -121,7 +121,7 @@ function runBump(rawVersion) {
     write('docs/CHANGELOG.md', idx === -1 ? `${raw.trimEnd()}\n\n${heading}` : `${raw.slice(0, idx)}${heading}${raw.slice(idx)}`);
   }
 
-  const cli = path.join(ROOT, 'webui/node_modules/.bin/pochita-contracts-gen');
+  const cli = path.join(ROOT, 'webui/node_modules/.bin/gojona-contracts-gen');
   if (fs.existsSync(cli)) {
     execFileSync(cli, ['generate', 'contracts/protocol-constants.contract.json'], { cwd: ROOT, stdio: 'inherit' });
   }

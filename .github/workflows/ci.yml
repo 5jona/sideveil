@@ -42,7 +42,7 @@ jobs:
       - name: Check contracts and validate golden fixtures
         run: |
           set -euo pipefail
-          CLI=webui/node_modules/.bin/pochita-contracts-gen
+          CLI=webui/node_modules/.bin/gojona-contracts-gen
           "$CLI" check \
             contracts/protocol-constants.contract.json \
             contracts/config-bounds.contract.json \
