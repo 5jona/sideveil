@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.3.1] - 2026-12-07
+
+### Changed
+
+- Aligned frosted-glass theme naming, migrated contract codegen to `gojona-contracts-gen`, and upgraded `@gojona/*` dependencies.
+- Bumped SideVeil module, Rust hub, Kotlin sensor, SideVeilHost APK, WebUI, and bundled example plugins to `v0.3.1` (`versionCode=301`).
+
 ## [0.3.0] - 2026-11-27
 
 ### Changed
